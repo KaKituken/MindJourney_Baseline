@@ -1,6 +1,7 @@
 import torch
 from diffusers.models import AutoencoderKL  # type: ignore
 from torch import nn
+import os
 
 
 class AutoEncoder(nn.Module):
@@ -9,12 +10,15 @@ class AutoEncoder(nn.Module):
 
     def __init__(self, chunk_size: int | None = None):
         super().__init__()
-        self.module = AutoencoderKL.from_pretrained(
-            "stabilityai/stable-diffusion-2-1-base",
-            subfolder="vae",
-            force_download=False,
-            low_cpu_mem_usage=False,
-        )
+        vae_repo = os.environ.get("MINDJOURNEY_SVC_VAE_REPO", "stabilityai/sd-vae-ft-mse")
+        vae_subfolder = os.environ.get("MINDJOURNEY_SVC_VAE_SUBFOLDER", None)
+        kwargs = {
+            "force_download": False,
+            "low_cpu_mem_usage": False,
+        }
+        if vae_subfolder:
+            kwargs["subfolder"] = vae_subfolder
+        self.module = AutoencoderKL.from_pretrained(vae_repo, **kwargs)
         self.module.eval().requires_grad_(False)  # type: ignore
         self.chunk_size = chunk_size
 

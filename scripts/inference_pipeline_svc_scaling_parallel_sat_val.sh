@@ -1,4 +1,7 @@
 export PYTHONPATH=$PYTHONPATH:./
+export MINDJOURNEY_CACHE_ROOT="${MINDJOURNEY_CACHE_ROOT:-/ssd3/jxhe_cache/mindjourney}"
+export MINDJOURNEY_DATA_DIR="${MINDJOURNEY_DATA_DIR:-$MINDJOURNEY_CACHE_ROOT/data}"
+export MINDJOURNEY_RESULTS_DIR="${MINDJOURNEY_RESULTS_DIR:-$MINDJOURNEY_CACHE_ROOT/results}"
 # Launch experiments with different hyperparameters
 
 chunk_id=$1
@@ -18,9 +21,9 @@ max_steps=3
 export WORLD_MODEL_TYPE="svc"
 export QUESTION_DATASET_TYPE="SAT_val" # choose from "SAT_val" , "SAT_test" , "3DSRBench", "spar"
 dataset_type="SAT_val"
-input_dir="data"
+input_dir="$MINDJOURNEY_DATA_DIR"
 
-output_dir="results/svc_${vlm_model_name}_${dataset_type}_${num_questions}_${max_steps}_${exploration_score_threshold}_${helpful_score_threshold}_${max_images}"
+output_dir="$MINDJOURNEY_RESULTS_DIR/svc_${vlm_model_name}_${dataset_type}_${num_questions}_${max_steps}_${exploration_score_threshold}_${helpful_score_threshold}_${max_images}"
 export NUM_OF_FRAMES=20
 
 num_question_chunks=5             # <<< split into 5 chunks

@@ -14,7 +14,7 @@ class AzureConfig:
         self.api_type = "azure"
         self.api_key = os.environ.get("AZURE_OPENAI_API_KEY")
         self.api_version = api_version
-        self.azure_endpoint = "YOUR_API_ENDPOINT"
+        self.azure_endpoint = os.environ.get("AZURE_OPENAI_ENDPOINT", "YOUR_API_ENDPOINT")
         self.model = api_model
         self.limit = 30000
         self.price = api_price

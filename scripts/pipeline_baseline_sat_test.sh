@@ -1,5 +1,8 @@
 export WORLD_MODEL_TYPE="svc"
 export PYTHONPATH=$PYTHONPATH:./
+export MINDJOURNEY_CACHE_ROOT="${MINDJOURNEY_CACHE_ROOT:-/ssd3/jxhe_cache/mindjourney}"
+export MINDJOURNEY_DATA_DIR="${MINDJOURNEY_DATA_DIR:-$MINDJOURNEY_CACHE_ROOT/data}"
+export MINDJOURNEY_RESULTS_DIR="${MINDJOURNEY_RESULTS_DIR:-$MINDJOURNEY_CACHE_ROOT/results}"
 num_questions=150
 scaling_strategy="spatial_beam_search"
 question_type="None"
@@ -7,8 +10,8 @@ vlm_model_name="gpt-4o"
 vlm_qa_model_name=None # pass None will be interpreted as "None" anyway; None means qa_vlm_model_name is same as vlm_model_name
 max_images=2
 dataset_type="test" # choose from "val", "test"
-input_dir="data"
-output_dir="results/results_baseline_${vlm_model_name}_${dataset_type}_${num_questions}_${max_images}"
+input_dir="$MINDJOURNEY_DATA_DIR"
+output_dir="$MINDJOURNEY_RESULTS_DIR/results_baseline_${vlm_model_name}_${dataset_type}_${num_questions}_${max_images}"
 
 cmd="python pipelines/pipeline_baseline.py \
   \
@@ -36,4 +39,3 @@ cmd="python pipelines/pipeline_baseline.py \
 echo "Running command: $cmd"
 eval $cmd
 echo -ne "-------------------- Finished executing script --------------------\n\n"
-

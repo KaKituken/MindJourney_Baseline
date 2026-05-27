@@ -132,14 +132,14 @@ def _get_pipeline_args(parser: argparse.ArgumentParser) -> None:
         "--vlm_model_name",
         type=str,
         default="gpt-4o",
-        choices=["gpt-4o", "gpt-4.1", "o4-mini", "o1", "OpenGVLab/InternVL3-8B", "OpenGVLab/InternVL3-14B"],
+        choices=["gpt-4o", "gpt-4.1", "o4-mini", "o1", "OpenGVLab/InternVL3-8B", "OpenGVLab/InternVL3-14B", "gemini-3-flash-preview"],
     )
 
     parser.add_argument(
         "--vlm_qa_model_name",
         type=str,
         default=None,
-        choices=[None, "None", "gpt-4o", "gpt-4.1", "o4-mini", "o1", "OpenGVLab/InternVL3-8B", "OpenGVLab/InternVL3-14B"],
+        choices=[None, "None", "gpt-4o", "gpt-4.1", "o4-mini", "o1", "OpenGVLab/InternVL3-8B", "OpenGVLab/InternVL3-14B", "gemini-3-flash-preview"],
     )
 
     parser.add_argument(

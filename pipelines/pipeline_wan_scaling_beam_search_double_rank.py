@@ -75,28 +75,29 @@ class SpatialVQAPipeline(PipelineBase):
 
         # Minimal default configs (no extra CLI changes)
         model_id = getattr(model_args, "model_id", "Wan-AI/Wan2.2-TI2V-5B")
+        checkpoint_root = os.environ.get("MINDJOURNEY_CHECKPOINT_DIR", "checkpoints")
         model_configs = [
             ModelConfig(
-                local_model_path="checkpoints",
+                local_model_path=checkpoint_root,
                 model_id=model_id,
                 origin_file_pattern="diffusion_pytorch_model*.safetensors",
                 offload_device="cpu",
             ),
             ModelConfig(
-                local_model_path="checkpoints",
+                local_model_path=checkpoint_root,
                 model_id=model_id,
                 origin_file_pattern="models_t5_umt5-xxl-enc-bf16*.pth",
                 offload_device="cpu",
             ),
             ModelConfig(
-                local_model_path="checkpoints",
+                local_model_path=checkpoint_root,
                 model_id=model_id,
                 origin_file_pattern="Wan*_VAE.pth",
                 offload_device="cpu",
             ),
         ]
         tokenizer_config = ModelConfig(
-            local_model_path="checkpoints", model_id=model_id, origin_file_pattern="google/*"
+            local_model_path=checkpoint_root, model_id=model_id, origin_file_pattern="google/*"
         )
         self.new_pipeline = WanVideoReCamMasterPipeline.from_pretrained(
             torch_dtype=torch.bfloat16,
@@ -785,5 +786,4 @@ class SpatialVQAPipeline(PipelineBase):
 if __name__ == "__main__":
     pipeline = SpatialVQAPipeline()
     pipeline.run()
-
 

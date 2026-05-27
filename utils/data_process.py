@@ -1,6 +1,5 @@
 from datasets import load_dataset
 from PIL import Image
-import io
 import argparse
 import json
 import os
@@ -13,7 +12,9 @@ def process(output_dir, max_per_type = None, split = 'val'):
     all_question_types= []
     question_count = dict()
     
-    os.makedirs(f"./data/{split}", exist_ok=True)
+    output_dir = os.path.abspath(output_dir)
+    image_dir = os.path.join(output_dir, split)
+    os.makedirs(image_dir, exist_ok=True)
     resolutions = []
     for i in range(len(dataset[split])):
         print(i)
@@ -35,7 +36,7 @@ def process(output_dir, max_per_type = None, split = 'val'):
         for idx, im_bytes in enumerate(example['image_bytes']):
             # img = Image.open(io.BytesIO(im_bytes))
             img = im_bytes
-            filename = f"./data/{split}/image_{i}_{idx}.png"
+            filename = os.path.join(image_dir, f"image_{i}_{idx}.png")
             filename_list.append(filename)
             resolution = img.size
             if resolution not in resolutions:
@@ -68,14 +69,14 @@ def process(output_dir, max_per_type = None, split = 'val'):
         selected_examples.append(question_data)
         selected_examples_separate[question_type].append(question_data)
 
-    # with open(os.path.join(output_dir, f"{split}.json"), "w") as json_file:
-    #     json.dump(selected_examples, json_file, indent=4)
-    
-    # for q_type, examples in selected_examples_separate.items():
-    #     json_file_path = os.path.join(output_dir, f"{split}_{q_type}.json")
-    #     with open(json_file_path, "w") as json_file:
-    #         json.dump(examples, json_file, indent=4)
-    #     print(f"Saved {len(examples)} examples to {json_file_path}")
+    with open(os.path.join(output_dir, f"{split}.json"), "w") as json_file:
+        json.dump(selected_examples, json_file, indent=4)
+
+    for q_type, examples in selected_examples_separate.items():
+        json_file_path = os.path.join(output_dir, f"{split}_{q_type}.json")
+        with open(json_file_path, "w") as json_file:
+            json.dump(examples, json_file, indent=4)
+        print(f"Saved {len(examples)} examples to {json_file_path}")
         
 
 if __name__ == "__main__":

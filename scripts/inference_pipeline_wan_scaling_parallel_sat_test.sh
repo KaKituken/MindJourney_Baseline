@@ -6,6 +6,10 @@ export NCCL_IB_DISABLE=1
 export TORCH_NCCL_ENABLE_MONITORING=0
 export PYTHONPATH=$PYTHONPATH:./
 export TOKENIZERS_PARALLELISM=true
+export MINDJOURNEY_CACHE_ROOT="${MINDJOURNEY_CACHE_ROOT:-/ssd3/jxhe_cache/mindjourney}"
+export MINDJOURNEY_DATA_DIR="${MINDJOURNEY_DATA_DIR:-$MINDJOURNEY_CACHE_ROOT/data}"
+export MINDJOURNEY_RESULTS_DIR="${MINDJOURNEY_RESULTS_DIR:-$MINDJOURNEY_CACHE_ROOT/results}"
+export MINDJOURNEY_CHECKPOINT_DIR="${MINDJOURNEY_CHECKPOINT_DIR:-$MINDJOURNEY_CACHE_ROOT/checkpoints}"
 GPU_IDS="0"
 
 echo "Running WAN2.2 pipeline script"
@@ -29,12 +33,12 @@ num_top_candidates=18
 
 export WORLD_MODEL_TYPE="wan2.2"
 export QUESTION_DATASET_TYPE="SAT_test"
-export WAN_CKPT_PATH="YOUR CHECKPOINT PATH"
+export WAN_CKPT_PATH="${WAN_CKPT_PATH:-$MINDJOURNEY_CHECKPOINT_DIR/wan_finetuned.ckpt}"
 
 dataset_type="SAT_test"
-input_dir="data"
+input_dir="$MINDJOURNEY_DATA_DIR"
 
-output_dir="results/wan2.2/${vlm_model_name}_${dataset_type}_${num_questions}_${max_steps}_${num_beams}_${helpful_score_threshold}_${exploration_score_threshold}_${inference_step}_${num_top_candidates}"
+output_dir="$MINDJOURNEY_RESULTS_DIR/wan2.2/${vlm_model_name}_${dataset_type}_${num_questions}_${max_steps}_${num_beams}_${helpful_score_threshold}_${exploration_score_threshold}_${inference_step}_${num_top_candidates}"
 
 num_question_chunks=1
 chunk_indices=($chunk_id)
